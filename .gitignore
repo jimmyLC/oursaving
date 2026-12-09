@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+.wrangler/
+.dev.vars
+backend/dist/
+ios/build/
+ios/*.xcodeproj/
+xcuserdata/
+DerivedData/
+ios/build-device/
+
+# 個人設定（真實的團隊 ID、資料庫 ID、網址等），不上傳
+backend/wrangler.private.jsonc
+ios/Local.xcconfig

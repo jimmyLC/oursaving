@@ -1,0 +1,73 @@
+name: OurSaving
+configFiles:
+  Debug: Base.xcconfig
+  Release: Base.xcconfig
+options:
+  bundleIdPrefix: com.example
+  developmentLanguage: zh-Hant
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  OurSaving:
+    type: application
+    platform: iOS
+    sources:
+      - path: OurSaving
+    # 免費（個人）開發者團隊不支援 Sign in with Apple 與 Associated Domains，先拿掉。
+    # 加入 Apple Developer Program 後加回：
+    #   entitlements: { path: OurSaving/OurSaving.entitlements, properties:
+    #     { com.apple.developer.applesignin: [Default], com.apple.developer.associated-domains: ["applinks:<你的網域>"] } }
+    info:
+      path: OurSaving/Info.plist
+      properties:
+        CFBundleDisplayName: gather
+        UIUserInterfaceStyle: Light
+        CFBundleLocalizations: [zh-Hant]
+        ITSAppUsesNonExemptEncryption: false
+        OSAPIBaseURL: $(API_BASE_URL)
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        # 邀請連結網頁上的按鈕用 oursaving://invite/<token> 打開 App
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [oursaving]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Debug:
+          API_BASE_URL: http://localhost:8787
+        Release:
+          API_BASE_URL: $(PROD_API_BASE_URL)
+  OurSavingTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: OurSavingTests
+    dependencies:
+      - target: OurSaving
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).Tests
+schemes:
+  OurSaving:
+    build:
+      targets:
+        OurSaving: all
+    test:
+      targets:
+        - OurSavingTests

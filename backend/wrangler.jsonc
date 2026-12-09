@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oursaving-api",
+  // 帳號 ID 不寫在檔案裡：本機用 `wrangler login`。
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "oursaving-db",
+      // 用 `wrangler d1 create oursaving-db` 建立後填入（自己的值請放在 wrangler.private.jsonc）
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Apple identity token 的 aud 必須是 App 的 Bundle ID
+    "APPLE_AUDIENCE": "com.example.gather",
+    // Universal Link 用：<Team ID>.<Bundle ID>
+    "APP_ID": "ABCDE12345.com.example.gather",
+    "PUBLIC_BASE_URL": "https://gather.example.com",
+    "SESSION_DAYS": "180",
+    "MAIL_FROM": "gather. <noreply@example.com>"
+  },
+  // 機密：RESEND_API_KEY（wrangler secret put）
+  // DEV_MODE=1 只能放在 .dev.vars：允許 "dev:<名字>" 假登入，絕對不要設在正式環境。
+  // 台北時間平日 15:30、18:30 抓台股收盤價；隔天清晨 05:30 抓美股收盤價與匯率（每次都會全部更新一遍）
+  "triggers": { "crons": ["30 7 * * 1-5", "30 10 * * 1-5", "30 21 * * 1-5"] },
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "gather.example.com", "custom_domain": true }]
+}

@@ -1,0 +1,6 @@
+// 公開的預設值。自己的值請寫在 Local.xcconfig（不上傳，見 README）。
+APP_BUNDLE_ID = com.example.gather
+DEVELOPMENT_TEAM =
+PROD_API_BASE_URL = https:/$()/gather.example.com
+
+#include? "Local.xcconfig"
